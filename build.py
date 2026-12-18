@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Build the public GPLv3 AGH blocklist. Fail closed if any source is unavailable."""
-import zipfile
+"""GPL-3.0 builder. Generated rules retain their upstream terms."""
+import gzip
 import concurrent.futures, hashlib, json, pathlib, subprocess, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -28,15 +28,11 @@ def rules(data, minimum):
         yield line
 
 def build(sources, inputs, out):
-    out.mkdir(exist_ok=True); seen = set(); report = []
+    out.mkdir(exist_ok=True); seen = {}; report = []
     with (out/'adguard.txt').open('w', encoding='utf-8', newline='\n') as dest:
-        dest.write('! Title: DNS Forge GPL · 7 sources\n! License: GPL-3.0; no warranty\n! Homepage: https://github.com/qwe795138426/dns-forge-public\n! Expires: 6 hours\n')
-        credits = (ROOT/'README.md').read_text().split('<!-- credits-start -->')[1].split('<!-- credits-end -->')[0]
-        if credits.count('\n| ') != 8:
-            raise ValueError('missing upstream credits')
-        for line in credits.splitlines():
-            dest.write('! '+line+'\n')
-        for notice in ['LICENSE', 'anti-AD-LICENSE.txt']:
+        dest.write('! Title: DNS Forge · DNS List\n! License: Inherits upstream licenses; see individual notices. Includes non-commercial material.\n! Upstream Sources: https://github.com/qwe795138426/dns-forge-public/blob/main/Source.md\n! Homepage: https://github.com/qwe795138426/dns-forge-public\n! Expires: 6 hours\n! Modified: comments removed, exact lines deduplicated. Registry: https://github.com/AdguardTeam/HostlistsRegistry\n')
+        for notice in ['Source.md','LICENSE','anti-AD-LICENSE.txt','MPL-2.0.txt']:
+            dest.write('! Reference for applicable upstream portions only: '+notice+'\n')
             for line in (ROOT/notice).read_text().splitlines():
                 dest.write('! '+line+'\n')
         for index, (item, data) in enumerate(zip(sources, inputs, strict=True),1):
@@ -47,25 +43,24 @@ def build(sources, inputs, out):
             for rule in rules(data, item['min_bytes']):
                 count += 1
                 if rule not in seen:
-                    dest.write(rule + '\n'); seen.add(rule)
+                    dest.write(rule + '\n')
+                seen[rule] = seen.get(rule,0) | (1 << (index-1))
             if not count: raise ValueError('empty list')
             if count < item['min_bytes']//60: raise ValueError('too few rule lines')
-            report.append(dict(name=item['name'],sha256=digest(data),lines=count,added=len(seen)-start))
+            report.append(dict(item,id=index,sha256=digest(data),lines=count,added=len(seen)-start))
+    encoded={mask:(','.join(str(i+1) for i in range(len(report)) if mask & (1<<i))+'\n').encode() for mask in set(seen.values())}
+    mapping=gzip.compress(b''.join(encoded[m] for m in seen.values()),mtime=0)
+    (out/'provenance.tsv.gz').write_bytes(mapping)
     content = (out/'adguard.txt').read_bytes()
-    stats = dict(sources=report, original=sum(s['lines'] for s in report), unique=len(seen),sha256=digest(content))
+    stats = dict(sources=report, original=sum(s['lines'] for s in report), unique=len(seen),sha256=digest(content),mapping_sha256=digest(mapping))
     (out/'manifest.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2)+'\n')
-    with zipfile.ZipFile(out/'sources.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for name in ['README.md','build.py','sources.json','LICENSE','anti-AD-LICENSE.txt','test_build.py']:
-            archive.write(ROOT/name,name)
-        for index,data in enumerate(inputs,1):
-            archive.writestr(f'inputs/{index}.txt',data)
-    (out/'SHA256SUMS').write_text(''.join(f'{digest((out/name).read_bytes())}  {name}\n' for name in ['adguard.txt','manifest.json','sources.zip']))
+    (out/'SHA256SUMS').write_text(''.join(f'{digest((out/name).read_bytes())}  {name}\n' for name in ['adguard.txt','manifest.json','provenance.tsv.gz']))
     print(stats['original'], '->',stats['unique'])
     return stats
 
 if __name__ == '__main__':
     sources = json.loads((ROOT/'sources.json').read_text())
-    if len(sources)!=7: raise ValueError('review source changes before publishing')
+    if len(sources)!=12 or not all(x.get('terms') and x.get('author') and x.get('homepage') for x in sources): raise ValueError('review source changes before publishing')
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         stats = build(sources, list(pool.map(fetch, sources)), ROOT/'dist')
     if stats['unique'] < 200000: raise ValueError('abnormal total; release blocked')

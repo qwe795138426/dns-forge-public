@@ -21,7 +21,7 @@ jobs:
         run: |
           set -eu
           if gh release download -p manifest.json -D previous; then
-            if [ "$(jq -r .sha256 previous/manifest.json)" = "$(jq -r .sha256 dist/manifest.json)" ]; then exit 0; fi
+            if cmp -s previous/manifest.json dist/manifest.json; then exit 0; fi
           fi
           tag="rules-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "DNS Forge GPL-3.0. Modified on $(date -u +%F): Registry inputs merged and exact duplicates removed. Sources, licenses and credits in sources.zip." dist/{adguard.txt,manifest.json,sources.zip,SHA256SUMS}
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "Modified $(date -u +%F): DNS lists merged and identical lines removed. Rules retain upstream terms; includes non-commercial material. See Source.md, manifest.json and provenance.tsv.gz. GPLv3 is the builder license, not a blanket license on this list." dist/{adguard.txt,manifest.json,provenance.tsv.gz,SHA256SUMS}

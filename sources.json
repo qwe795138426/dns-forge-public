@@ -1,37 +1,98 @@
 [
   {
+    "name": "AdAway Default Blocklist",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
+    "min_bytes": 81043,
+    "author": "AdAway / Kicelo / Dominik Schuermann",
+    "homepage": "https://adaway.org/hosts.txt",
+    "terms": "CC BY 3.0 https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
     "name": "AdGuard DNS Popup Hosts filter",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt",
-    "min_bytes": 19060
+    "min_bytes": 19060,
+    "author": "AdGuard Team / EasyList / ABPindo",
+    "homepage": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/adguard_popup_filter.txt",
+    "terms": "GPL-3.0"
   },
   {
     "name": "AWAvenue Ads Rule",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
-    "min_bytes": 7356
+    "min_bytes": 7356,
+    "author": "TG-Twilight & AWAvenue contributors",
+    "homepage": "https://github.com/TG-Twilight/AWAvenue-Ads-Rule",
+    "terms": "GPL-3.0"
+  },
+  {
+    "name": "Dan Pollock's List",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_4.txt",
+    "min_bytes": 118748,
+    "author": "Dan Pollock",
+    "homepage": "http://someonewhocares.org/hosts/zero/",
+    "terms": "Non-commercial use only; preserve original URL and attribution."
   },
   {
     "name": "OISD Blocklist Big",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
-    "min_bytes": 1673965
+    "min_bytes": 1673965,
+    "author": "Stephan van Ruth / sjhgvr",
+    "homepage": "https://oisd.nl/faq#license",
+    "terms": "GPL-3.0"
+  },
+  {
+    "name": "Peter Lowe's Blocklist",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_3.txt",
+    "min_bytes": 23218,
+    "author": "Peter Lowe",
+    "homepage": "https://pgl.yoyo.org/adservers/",
+    "terms": "Author permits combining and publishing online."
   },
   {
     "name": "uBlock₀ filters – Badware risks",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_50.txt",
-    "min_bytes": 24777
+    "min_bytes": 24777,
+    "author": "uBlock Origin / uAssets contributors",
+    "homepage": "https://github.com/uBlockOrigin/uAssets/blob/master/filters/badware.txt",
+    "terms": "GPL-3.0"
+  },
+  {
+    "name": "Phishing URL Blocklist (PhishTank and OpenPhish)",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_30.txt",
+    "min_bytes": 164671,
+    "author": "malware-filter / OpenPhish / IPThreat / PhishTank",
+    "homepage": "https://gitlab.com/malware-filter/phishing-filter#license",
+    "terms": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ (including changes to this part)"
   },
   {
     "name": "AdGuard DNS filter",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
-    "min_bytes": 1573376
+    "min_bytes": 1573376,
+    "author": "AdGuard Team / EasyList / EasyPrivacy",
+    "homepage": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+    "terms": "GPL-3.0"
   },
   {
     "name": "HaGeZi's Pro Blocklist",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_48.txt",
-    "min_bytes": 1851053
+    "min_bytes": 1851053,
+    "author": "HaGeZi & contributors",
+    "homepage": "https://github.com/hagezi/dns-blocklists",
+    "terms": "GPL-3.0"
   },
   {
     "name": "CHN: anti-AD",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_21.txt",
-    "min_bytes": 749872
+    "min_bytes": 749872,
+    "author": "Copyright (c) 2017-2019 gently",
+    "homepage": "https://github.com/privacy-protection-tools/anti-AD",
+    "terms": "MIT"
+  },
+  {
+    "name": "1Hosts (Lite)",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_24.txt",
+    "min_bytes": 782328,
+    "author": "badmojr / 1Hosts https://badmojr.github.io/1Hosts/-data/lists/assets.txt",
+    "homepage": "https://github.com/badmojr/1Hosts",
+    "terms": "MPL-2.0 https://www.mozilla.org/en-US/MPL/2.0/ (including modifications to this list)"
   }
 ]
