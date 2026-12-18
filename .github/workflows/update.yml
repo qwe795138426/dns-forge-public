@@ -1,0 +1,27 @@
+name: Aggregate AGH lists
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency: dns-forge
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest && python3 build.py
+      - name: Publish only when rules change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if gh release download -p manifest.json -D previous; then
+            if [ "$(jq -r .sha256 previous/manifest.json)" = "$(jq -r .sha256 dist/manifest.json)" ]; then exit 0; fi
+          fi
+          tag="rules-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --notes "DNS Forge GPL-3.0. Modified on $(date -u +%F): Registry inputs merged and exact duplicates removed. Sources, licenses and credits in sources.zip." dist/{adguard.txt,manifest.json,sources.zip,SHA256SUMS}

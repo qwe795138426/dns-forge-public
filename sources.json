@@ -1,0 +1,22 @@
+[
+  {
+    "name": "AWAvenue Ads Rule",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
+    "min_bytes": 7356
+  },
+  {
+    "name": "OISD Blocklist Big",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
+    "min_bytes": 1673965
+  },
+  {
+    "name": "uBlock₀ filters – Badware risks",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_50.txt",
+    "min_bytes": 24777
+  },
+  {
+    "name": "HaGeZi's Pro Blocklist",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_48.txt",
+    "min_bytes": 1851053
+  }
+]
