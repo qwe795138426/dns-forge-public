@@ -30,14 +30,15 @@ def rules(data, minimum):
 def build(sources, inputs, out):
     out.mkdir(exist_ok=True); seen = set(); report = []
     with (out/'adguard.txt').open('w', encoding='utf-8', newline='\n') as dest:
-        dest.write('! Title: DNS Forge GPL · 4 sources\n! License: GPL-3.0; no warranty\n! Homepage: https://github.com/qwe795138426/dns-forge-public\n! Expires: 6 hours\n')
+        dest.write('! Title: DNS Forge GPL · 7 sources\n! License: GPL-3.0; no warranty\n! Homepage: https://github.com/qwe795138426/dns-forge-public\n! Expires: 6 hours\n')
         credits = (ROOT/'README.md').read_text().split('<!-- credits-start -->')[1].split('<!-- credits-end -->')[0]
-        if credits.count('\n| ') != 5:
+        if credits.count('\n| ') != 8:
             raise ValueError('missing upstream credits')
         for line in credits.splitlines():
             dest.write('! '+line+'\n')
-        for line in (ROOT/'LICENSE').read_text().splitlines():
-            dest.write('! '+line+'\n')
+        for notice in ['LICENSE', 'anti-AD-LICENSE.txt']:
+            for line in (ROOT/notice).read_text().splitlines():
+                dest.write('! '+line+'\n')
         for index, (item, data) in enumerate(zip(sources, inputs, strict=True),1):
             start = len(seen); count = 0
             dest.write(f'! Source {index}: {item["name"]}\n')
@@ -54,7 +55,7 @@ def build(sources, inputs, out):
     stats = dict(sources=report, original=sum(s['lines'] for s in report), unique=len(seen),sha256=digest(content))
     (out/'manifest.json').write_text(json.dumps(stats, ensure_ascii=False, indent=2)+'\n')
     with zipfile.ZipFile(out/'sources.zip','w',zipfile.ZIP_DEFLATED) as archive:
-        for name in ['README.md','build.py','sources.json','LICENSE','test_build.py']:
+        for name in ['README.md','build.py','sources.json','LICENSE','anti-AD-LICENSE.txt','test_build.py']:
             archive.write(ROOT/name,name)
         for index,data in enumerate(inputs,1):
             archive.writestr(f'inputs/{index}.txt',data)
@@ -64,7 +65,7 @@ def build(sources, inputs, out):
 
 if __name__ == '__main__':
     sources = json.loads((ROOT/'sources.json').read_text())
-    if len(sources)!=4: raise ValueError('review source changes before publishing')
+    if len(sources)!=7: raise ValueError('review source changes before publishing')
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
         stats = build(sources, list(pool.map(fetch, sources)), ROOT/'dist')
     if stats['unique'] < 200000: raise ValueError('abnormal total; release blocked')

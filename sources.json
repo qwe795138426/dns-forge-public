@@ -1,5 +1,10 @@
 [
   {
+    "name": "AdGuard DNS Popup Hosts filter",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt",
+    "min_bytes": 19060
+  },
+  {
     "name": "AWAvenue Ads Rule",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_53.txt",
     "min_bytes": 7356
@@ -15,8 +20,18 @@
     "min_bytes": 24777
   },
   {
+    "name": "AdGuard DNS filter",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
+    "min_bytes": 1573376
+  },
+  {
     "name": "HaGeZi's Pro Blocklist",
     "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_48.txt",
     "min_bytes": 1851053
+  },
+  {
+    "name": "CHN: anti-AD",
+    "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_21.txt",
+    "min_bytes": 749872
   }
 ]
